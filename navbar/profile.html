@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Page</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .profile-photo {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+      }
+      .edit-button {
+        top: 0;
+        right: 0;
+      }
+      .profile-info li {
+        margin-bottom: 10px;
+      }
+      .form-control:focus {
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        border-color: #dc3545;
+      }
+      .section-title {
+        color: #dc3545;
+      }
+      .swap-title {
+        color: #0d6efd;
+      }
+      .listings-title {
+        color: #198754;
+      }
+      @media (max-width: 576px) {
+        .profile-photo {
+          width: 120px;
+          height: 120px;
+        }
+        .profile-info {
+          max-width: 100% !important;
+        }
+        .section-padding {
+          padding: 1.5rem !important;
+        }
+        li {
+          list-style: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="section-padding container py-5 px-3">
+      <div class="row g-4">
+        <!-- Profile Card -->
+        <div class="col-lg-4 col-md-6">
+          <div class="bg-white p-4 rounded shadow text-center">
+            <div class="position-relative d-inline-block mb-3">
+              <img
+                id="profilePhoto"
+                src="profile.jpeg"
+                class="rounded-circle profile-photo mx-auto"
+                alt="Profile"
+              />
+              <button
+                class="btn btn-light position-absolute top-0 end-0 p-1 rounded-circle shadow-sm edit-button"
+                onclick="toggleForm()"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 text-danger"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15H9v-2z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <h3 class="fs-4 fw-semibold">Hala Ali</h3>
+            <p class="text-muted small">Member since August 2025</p>
+            <div class="d-flex justify-content-center gap-4 mt-4">
+              <div class="text-center">
+                <h6 class="fs-5 fw-bold">120</h6>
+                <p class="text-muted small">Followers</p>
+              </div>
+              <div class="text-center">
+                <h6 class="fs-5 fw-bold">85</h6>
+                <p class="text-muted small">Following</p>
+              </div>
+            </div>
+            <ul
+              class="mt-4 text-start mx-auto profile-info text-secondary"
+              style="max-width: 250px; list-style: none; padding-left: 0"
+            >
+              <li>
+                <i class="bi bi-envelope-fill me-2 text-danger"></i
+                >halaali@gmail.com
+              </li>
+              <li>
+                <i class="bi bi-telephone-fill me-2 text-danger"></i>+962 782
+                123 123
+              </li>
+              <li>
+                <i class="bi bi-house-door-fill me-2 text-danger"></i>Amman,
+                Jordan
+              </li>
+              <li>
+                <i class="bi bi-star-fill me-2 text-warning"></i>Rating: 4.5/5
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Side Content -->
+        <div class="col-lg-8 col-md-6">
+          <!-- Edit Form (Hidden by Default) -->
+          <div class="bg-light p-4 rounded shadow d-none" id="editForm">
+            <h4 class="mb-3 section-title fw-semibold">Edit Profile</h4>
+            <form class="row g-3" id="profileForm">
+              <div class="col-md-6">
+                <label class="form-label text-sm font-medium text-secondary"
+                  >Name</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  name="name"
+                  value="Hala Ali"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-sm font-medium text-secondary"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  name="email"
+                  value="halaali@gmail.com"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-sm font-medium text-secondary"
+                  >Phone</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  name="phone"
+                  value="+962 782 123 123"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-sm font-medium text-secondary"
+                  >Location</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  name="location"
+                  value="Amman, Jordan"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-sm font-medium text-secondary"
+                  >Profile Photo</label
+                >
+                <input
+                  type="file"
+                  accept="image/*"
+                  class="form-control"
+                  id="photoInput"
+                  onchange="updateProfilePhoto()"
+                />
+              </div>
+              <div class="col-12 text-end mt-3">
+                <button type="submit" class="btn btn-success px-4">Save</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Swap Items -->
+          <div class="bg-white p-4 rounded shadow mt-4">
+            <h4 class="mb-3 swap-title fw-semibold">Swap Items</h4>
+            <div
+              class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"
+              id="swap-items"
+            >
+              <!-- Placeholder for swap items -->
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body text-center">
+                    <p class="text-muted">Swap Item 1</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body text-center">
+                    <p class="text-muted">Swap Item 2</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- My Listings -->
+          <div class="bg-white p-4 rounded shadow mt-4">
+            <h4 class="mb-3 listings-title fw-semibold">My Listings</h4>
+            <div
+              class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"
+              id="listings-items"
+            >
+              <!-- Placeholder for listings -->
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body text-center">
+                    <p class="text-muted">Listing 1</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card h-100">
+                  <div class="card-body text-center">
+                    <p class="text-muted">Listing 2</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
+      integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      // Default and user photo URLs
+      const defaultPhoto =
+        "https://via.placeholder.com/160?text=Default+Profile";
+      let userPhoto = null; // Simulating no user photo initially (null)
+
+      // Function to set profile photo
+      function setProfilePhoto() {
+        const profileImg = document.getElementById("profilePhoto");
+        profileImg.src = userPhoto || defaultPhoto;
+      }
+
+      // Function to update profile photo on file input change
+      function updateProfilePhoto() {
+        const fileInput = document.getElementById("photoInput");
+        const file = fileInput.files[0];
+        if (file) {
+          userPhoto = URL.createObjectURL(file);
+          setProfilePhoto();
+        }
+      }
+
+      // Function to toggle edit form
+      function toggleForm() {
+        const form = document.getElementById("editForm");
+        form.classList.toggle("d-none");
+      }
+
+      // Initialize profile photo on page load
+      window.onload = setProfilePhoto;
+    </script>
+  </body>
+</html>
